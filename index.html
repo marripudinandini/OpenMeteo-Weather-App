@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkyCast is a responsive weather dashboard powered by the Open-Meteo API.">
+    <title>SkyCast Weather Application</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="weather-app">
+    <aside class="sidebar">
+        <a class="brand" href="#overview"><span>☀</span>Skycast</a>
+        <p class="menu-title">WORKSPACE</p>
+        <nav>
+            <a class="active" href="#overview">▦ Overview</a>
+            <a href="#highlights">✧ Highlights</a>
+            <a href="#forecast">◷ Forecast</a>
+        </nav>
+        <div class="tip">
+            <h3>✦ Weather tip</h3>
+            <p>Check today's maximum UV index before stepping out. Remember your sunscreen!</p>
+        </div>
+    </aside>
+
+    <main class="main" id="overview">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow" id="today-date">WEATHER TODAY</p>
+                <h1>Weather overview</h1>
+                <p class="muted">Here's what the sky looks like today.</p>
+            </div>
+            <div class="welcome"><span>N</span> Welcome back</div>
+        </header>
+
+        <form class="search" id="search-form">
+            <label for="city" class="sr-only">Search city</label>
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="city" name="city" placeholder="Search for a city..." autocomplete="off" required>
+            <button type="submit">Search</button>
+        </form>
+        <p class="status-message" id="status-message" role="status" aria-live="polite">Loading weather...</p>
+
+        <section class="hero" aria-label="Current weather">
+            <div class="hero-copy">
+                <p id="location-name">⌖ Loading location...</p>
+                <div class="condition" id="condition">Getting current conditions</div>
+                <div class="temperature" id="temperature">--<span>°</span></div>
+                <small id="feels-like">Feels like --° • H: --° L: --°</small>
+            </div>
+            <div class="weather-art" aria-hidden="true">
+                <i class="sun"></i>
+                <i class="cloud cloud-back"></i>
+                <i class="cloud cloud-front"></i>
+            </div>
+            <div class="note" id="weather-note">✦ Weather information from Open-Meteo</div>
+        </section>
+
+        <section class="content-grid" id="highlights">
+            <article class="panel">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">RIGHT NOW</p>
+                        <h2>Today's highlights</h2>
+                    </div>
+                    <span class="pill" id="data-label">Live API data</span>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric">
+                       <p class="metric-label">Humidity</p>
+                        <strong id="humidity-value">--<small>%</small></strong>
+                        <p id="humidity-note">Relative humidity</p>
+                        <div class="meter"><i id="humidity-meter" style="width:0%"></i></div>
+                    </div>
+                    <div class="metric">
+                        <p class="metric-label">Wind speed</p>
+                        <strong id="wind-value">--<small> km/h</small></strong>
+                        <p id="wind-note">Current wind speed</p>
+                        <div class="meter"><i id="wind-meter" style="width:0%"></i></div>
+                    </div>
+                    <div class="metric">
+                        <p class="metric-label">Today's maximum UV index</p>
+                        <strong id="uv-value">--<small> / 11+</small></strong>
+                        <p id="uv-note">Daily maximum</p>
+                        <div class="meter"><i id="uv-meter" style="width:0%"></i></div>
+                    </div>
+                    <div class="metric">
+                        <p class="metric-label">Visibility</p>
+                        <strong id="visibility-value">--<small> km</small></strong>
+                        <p id="visibility-note">Current visibility</p>
+                        <div class="meter"><i id="visibility-meter" style="width:0%"></i></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel daylight">
+                <p class="eyebrow">DAYLIGHT</p>
+                <h2>Sunrise &amp ; sunset</h2>
+                <div class="sun-track"><span>🌅</span><i></i><span>🌇</span></div>
+                <div class="sun-times">
+                    <div><b id="sunrise-time">--:--</b><small>Sunrise</small></div>
+                    <div><b id="sunset-time">--:--</b><small>Sunset</small></div>
+                </div>
+                <p class="daylight-total" id="daylight-total">-- <small>of daylight</small></p>
+            </article>
+        </section>
+
+        <section class="panel forecast" id="forecast">
+            <div class="section-head">
+                <div><p class="eyebrow">PLAN AHEAD</p><h2>5-day forecast</h2></div>
+                <span class="muted">Temperature in °C</span>
+            </div>
+            <div id="forecast-list">
+                <p class="muted">Loading five-day forecast...</p>
+            </div>
+        </section>
+
+        <footer>SkyCast • Your little window to the weather</footer>
+    </main>
+</div>
+</body>
+</html>
